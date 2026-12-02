@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>STREAMBOX Project Report</title></head>
+<body>
+<h1>STREAMBOX OTT Subscription - Project Report</h1>
+
+<h2>1. Project Purpose</h2>
+<p>STREAMBOX is a video streaming service that sells subscriptions for a number of months and a number of devices. This project automates the calculation of the cost of each subscription, so that staff do not have to work out prices by hand. It prints a clear bill for every valid subscription and a helpful error message for every invalid one.</p>
+
+<h2>2. Architecture and Packages</h2>
+<p>The code is organised into four packages under com.streambox. The contract package holds the interface, the model package holds the subscription classes, the exception package holds the custom exception, and the app package holds the Tester program with the main method. Keeping each kind of class in its own package makes the project easy to read and maintain.</p>
+
+<h2>3. Object-Oriented Concepts Used</h2>
+<p>The project applies an interface, an abstract class, inheritance, method overriding, method overloading, runtime polymorphism, a custom checked exception, an unchecked exception, a static counter and encapsulation. Every concept is marked in the Javadoc comments with a concept tag, so a reader can see exactly where each idea is used in the code.</p>
+
+<h2>4. Subscription Plans</h2>
+<p>There are three plans. The Mobile plan costs 149 rupees per month plus 99 for each device above one. The Standard plan costs 499 per month for the first twelve months and 449 after that, plus 79 for each device above two. The Premium plan costs 649 plus 25 for each extra profile per month, and has no extra device fee.</p>
+
+<h2>5. Validation Rules</h2>
+<p>Before any cost is calculated, the subscription is validated in a fixed order. The months must be between 1 and 24, there must be at least one device, and there must not be more than four devices. The Premium plan also checks that the number of viewer profiles is between 1 and 6 when the object is created.</p>
+
+<h2>6. Exception Handling</h2>
+<p>Invalid months or devices cause the checked InvalidSubscriptionException, which carries an exact message. The Tester catches it, prints the message after the word Error, and always prints a line of ten hyphens in the finally block. An invalid number of profiles throws the unchecked IllegalArgumentException instead, because it is a programming mistake in the constructor call.</p>
+
+<h2>7. Cost Calculations</h2>
+<p>The sub-total is the plan cost for the months plus the extra device fee. The total is the sub-total plus 18 percent GST. When a subscription is prepaid, a discount of 15 percent is taken off the total. The calculation lives once in the Subscription class and calls the overridden methods of each plan, so no logic is repeated in the subclasses.</p>
+
+<h2>8. Testing and Results</h2>
+<p>The Tester creates four sample subscriptions in a Subscription array and displays each one. The first, second and fourth print their bills with two decimal places, while the third prints an error because it has five devices. The prepaid cost of the first subscription is also printed, and the output matches the expected values exactly.</p>
+</body>
+</html>
